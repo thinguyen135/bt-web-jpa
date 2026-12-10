@@ -7,13 +7,15 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.mycompany.baitap1.murach.business.User;
-import com.mycompany.baitap1.murach.data.UserDB;
+import com.mycompany.baitap1.murach.dao.UserDB;
 
 public class EmailListServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String url = "/index.html";
+        String url = "/index.jsp";
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
 
         String action = request.getParameter("action");
         if (action == null) {
@@ -21,17 +23,28 @@ public class EmailListServlet extends HttpServlet {
         }
 
         if (action.equals("join")) {
-            url = "/index.html";
+            url = "/index.jsp";
         } else if (action.equals("add")) {
             String firstName = request.getParameter("firstName");
             String lastName = request.getParameter("lastName");
             String email = request.getParameter("email");
 
             User user = new User(firstName, lastName, email);
-            UserDB.insert(user);
+            String message;
 
+            if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty()) {
+                message = "Please fill out all three text boxes.";
+                url = "/index.jsp";
+            } else if (UserDB.emailExists(email)) {
+                message = "This email address already exists .< br>" + "Please enter another email address.";
+                url = "/index.jsp";
+            } else {
+                UserDB.insert(user);
+                message = "";
+                url = "/thanks.jsp";
+            }
             request.setAttribute("user", user);
-            url = "/thanks.jsp";
+            request.setAttribute("message", message);
         }
 
         getServletContext()
