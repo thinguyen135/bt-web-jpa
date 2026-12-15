@@ -1,7 +1,7 @@
 target/
 .git/
 .idea/
+.vscode/
 *.iml
 nb-configuration.xml
 .nb-configuration.xml
-
