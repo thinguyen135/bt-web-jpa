@@ -27,5 +27,6 @@
             <label>&nbsp;</label>
             <input type="submit" value="Join Now" id="submit">
         </form>
+        <p><a href="userAdmin">View / Manage Users (User Admin)</a></p>
     </body>
 </html>

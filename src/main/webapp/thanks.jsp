@@ -26,6 +26,7 @@
         <input type="hidden" name="action" value="join">
         <input type="submit" value="Return">
     </form>
+    <p><a href="userAdmin">View / Manage Users (User Admin)</a></p>
 </body>
 
 </html>

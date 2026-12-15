@@ -29,6 +29,10 @@ public class EmailListServlet extends HttpServlet {
             String lastName = request.getParameter("lastName");
             String email = request.getParameter("email");
 
+            firstName = (firstName != null) ? firstName.trim() : "";
+            lastName = (lastName != null) ? lastName.trim() : "";
+            email = (email != null) ? email.trim() : "";
+
             User user = new User(firstName, lastName, email);
             String message;
 
@@ -36,13 +40,16 @@ public class EmailListServlet extends HttpServlet {
                 message = "Please fill out all three text boxes.";
                 url = "/index.jsp";
             } else if (UserDB.emailExists(email)) {
-                message = "This email address already exists .< br>" + "Please enter another email address.";
+                message = "This email address already exists. Please enter another email address.";
                 url = "/index.jsp";
-            } else {
-                UserDB.insert(user);
+            } else if (UserDB.insert(user)) {
                 message = "";
                 url = "/thanks.jsp";
+            } else {
+                message = "Could not save your information to the database. Please try again.";
+                url = "/index.jsp";
             }
+
             request.setAttribute("user", user);
             request.setAttribute("message", message);
         }
